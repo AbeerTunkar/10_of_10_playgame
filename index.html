@@ -59,7 +59,7 @@ form{text-align:start}
 <section class="low"><div class="w"><h2>طريقة اللعب</h2><ol>
 <li><b>إجابة وإجابة</b>كل فريق يجاوب مرة، ثم ينتقل الدور للفريق الثاني.</li>
 <li><b>نقاطك لك</b>الإجابة الصحيحة تنكشف، ونقاطها تروح للفريق اللي قالها.</li>
-<li><b>ثلاث أخطاء</b>الفريق اللي يغلط ثلاث مرات يوقف، والثاني يكمل لحاله لين تخلص أخطاؤه.</li>
+<li><b>خمسة أخطاء</b>الفريق اللي يغلط خمس مرات يوقف، والثاني يكمل لحاله لين تخلص أخطاؤه.</li>
 <li><b>البداية بالدور</b>كل جولة يبدأها فريق، وآخر جولة نقاطها مضاعفة.</li></ol>
 <p class="note">لو كانت الإجابة قريبة وما انقبلت، اضغطوا «تراجع» ثم اضغطوا على خانتها في اللوحة. النقاط بالتسلسل: الخانة الأولى ١٠ والعاشرة ١٠٠. وترتيب الإجابات تقديري، مو من استطلاع حقيقي.</p>
 </div></section>
@@ -88,18 +88,18 @@ form{text-align:start}
 #tiles .new{animation:turn .4s cubic-bezier(.3,1.6,.6,1)}@keyframes turn{from{transform:scaleY(0)}}
 .pot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:14px;gap:8px;font-weight:700}.pot small{font-size:13px}
 #k0,#k1{border:3px solid var(--ink);border-radius:12px;padding:5px 10px;text-align:center;background:var(--c0);overflow-wrap:anywhere}#k1{background:var(--c1)}
-.xs{display:flex;gap:5px;justify-content:center}
-.xs i,#boom i{font:900 18px/28px Arial,sans-serif;width:32px;height:32px;text-align:center;border-radius:9px;border:2px solid var(--ink);color:transparent}
+.xs{display:flex;gap:3px;justify-content:center}
+.xs i,#boom i{font:900 14px/21px Arial,sans-serif;width:25px;height:25px;text-align:center;border-radius:7px;border:2px solid var(--ink);color:transparent}
 .xs .x{background:var(--ink);color:#fff}
 #tiles .by0 em{background:var(--c0)}#tiles .by1 em{background:var(--c1)}
-#boom{position:absolute;inset:0;display:flex;gap:12px;align-items:center;justify-content:center;pointer-events:none}
+#boom{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;gap:12px;align-items:center;justify-content:center;pointer-events:none}
 #boom i{width:104px;height:104px;font-size:74px;line-height:94px;background:var(--c0);border:6px solid var(--ink);color:#fff;border-radius:24px;box-shadow:0 8px 0 var(--ink);rotate:-6deg;animation:pop .25s ease-out}@keyframes pop{from{transform:scale(2.2)}}
 #ctl{grid-column:1/-1;max-width:760px;width:100%;margin:6px auto 0;text-align:center}
 #msg{font-size:20px;font-weight:900;color:var(--ink);border:var(--o);border-radius:16px;padding:6px 14px;margin-bottom:12px}
 #ans{display:flex;gap:8px;flex-wrap:wrap}#ans input{flex:1 1 220px;font-size:20px;min-height:58px}#ans button{min-height:58px}
 #clock{height:16px;border:3px solid var(--ink);border-radius:9px;background:#fff;margin-top:14px;overflow:hidden}#clock div{height:100%;background:var(--c0);width:100%}
 #done{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media(max-width:860px){.stage{grid-template-columns:1fr 1fr;gap:12px}.board{grid-column:1/-1;order:2;padding:12px}#ctl{order:3}.team{display:grid;grid-template-columns:52px 1fr;column-gap:8px;align-items:center;padding:7px 8px;text-align:start}.team svg{grid-row:1/3;margin:0;padding:3px}.xs{grid-column:1/-1;margin-top:6px}.xs i{width:26px;height:26px;line-height:22px;font-size:15px}.team .d{font-size:28px}.team b{font-size:14px}#boom i{width:76px;height:76px;font-size:52px;line-height:66px}}
+@media(max-width:860px){.stage{grid-template-columns:1fr 1fr;gap:12px}.board{grid-column:1/-1;order:2;padding:12px}#ctl{order:3}.team{display:grid;grid-template-columns:52px 1fr;column-gap:8px;align-items:center;padding:7px 8px;text-align:start}.team svg{grid-row:1/3;margin:0;padding:3px}.xs{grid-column:1/-1;margin-top:6px}.xs i{width:23px;height:23px;line-height:19px}.team .d{font-size:28px}.team b{font-size:14px}#boom i{width:76px;height:76px;font-size:52px;line-height:66px}}
 @media(max-width:480px){#tiles{gap:7px}#tiles button{font-size:13.5px}#tiles .open span{padding:4px 7px}#tiles .open em{width:42px;font-size:15px}.bar .d{width:100%}.bar button{padding:4px 9px;font-size:13px}}
 #end{text-align:center;padding-block:36px 60px;position:relative}#end svg{width:min(290px,54vw);height:auto;animation:hop .5s ease-in-out infinite alternate}
 #end h2{font-size:clamp(34px,7vw,68px);color:var(--lem);margin-top:12px}#end .d{font-size:24px;margin:10px 0 24px}#end button{font-size:21px;padding-inline:28px}
@@ -215,13 +215,14 @@ const ding=()=>{beep(880,.5);beep(1320,.6,'sine',.1)},buz=()=>{beep(130,.6,'sawt
 
 /* منطق اللعب */
 const act=f=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fresh=-1;f();render();arm()};
+const MAX=5; // عدد الأخطاء المسموحة لكل فريق في الجولة
 const round=()=>{const t=S.r%2;Object.assign(S,{phase:'play',ctl:t,open:Array(10).fill(0),by:[],xs:[0,0],pts:[0,0],msg:`${S.names[t]} يبدأ`})};
 const mul=()=>S.r===S.qs.length-1?2:1,Q=()=>S.qs[S.r];
 // بعد كل محاولة ينتقل الدور، إلا إذا الفريق الثاني خلصت أخطاؤه
-const pass=m=>{const o=1-S.ctl,[a,b]=S.pts;if(S.open.every(Boolean)||S.xs.every(x=>x>2)){S.phase='done';S.msg=a===b?`تعادل في هذي الجولة: ${ar(a)} لكل فريق`:`الجولة لـ${S.names[a>b?0:1]}: ${ar(Math.max(a,b))} مقابل ${Math.min(a,b)?ar(Math.min(a,b)):'صفر'}`;win();return}
- if(S.xs[o]<3)S.ctl=o;S.msg=`${m} الدور على ${S.names[S.ctl]}`};
+const pass=m=>{const o=1-S.ctl,[a,b]=S.pts;if(S.open.every(Boolean)||S.xs.every(x=>x>=MAX)){S.phase='done';S.msg=a===b?`تعادل في هذي الجولة: ${ar(a)} لكل فريق`:`الجولة لـ${S.names[a>b?0:1]}: ${ar(Math.max(a,b))} مقابل ${Math.min(a,b)?ar(Math.min(a,b)):'صفر'}`;win();return}
+ if(S.xs[o]<MAX)S.ctl=o;S.msg=`${m} الدور على ${S.names[S.ctl]}`};
 const show=i=>{const p=Q().a[i].p*mul();S.open[i]=1;(S.by??=[])[i]=S.ctl;fresh=i;S.pts[S.ctl]+=p;S.score[S.ctl]+=p;ding();pass(`صح! +${ar(p)}.`)};
-const strike=()=>{buz();const t=S.ctl,n=++S.xs[t];boom(n);pass(n>2?`${S.names[t]} خلصت أخطاؤه.`:'خطأ!')};
+const strike=()=>{buz();const t=S.ctl,n=++S.xs[t];boom(n);pass(n>=MAX?`${S.names[t]} خلصت أخطاؤه.`:'خطأ!')};
 const boom=n=>{$('boom').innerHTML='<i>✕</i>'.repeat(n);clearTimeout(boomT);boomT=setTimeout(()=>$('boom').innerHTML='',900)};
 const arm=()=>{clearInterval(tick);const on=!adm&&S&&S.view==='play'&&S.secs&&S.phase==='play';$('clock').hidden=!on;if(!on)return;left=S.secs;const d=()=>$('clock').firstChild.style.width=left/S.secs*100+'%';d();tick=setInterval(()=>{left-=.25;d();if(left<=0)act(strike);else if(left<=5&&left%1===0)beep(660,.08,'square',0,.06)},250)};
 const pool=src=>{const M=bank.map(m=>({q:m.q,a:m.a.map((x,i)=>({t:x.k[0],k:x.k,p:P(i)}))})),all=src==='mine'?M:src==='ready'?READY:[...READY,...M],seen=get('seen',[]);
@@ -236,7 +237,7 @@ function render(){put('game',S);const v=adm?'adm':S?S.view:'home';$('adm').hidde
  $('snd').textContent=sound?'الصوت شغال':'الصوت مقفل';$('snd').setAttribute('aria-pressed',sound);
  if(v==='end'){const[a,b]=S.score,w=a===b?-1:a>b?0:1;$('end').innerHTML=(w<0?'':Array.from({length:36},(_,i)=>`<span class="c" aria-hidden="true" style="left:${i*2.8}%;background:${['#ffe51f','#2be3c6','#ff5c86'][i%3]};animation-delay:-${i*.37%3.4}s"></span>`).join(''))+`<svg viewBox="0 0 160 200" aria-hidden="true"><use href="#m${w<0?0:w}"/></svg><h2>${w<0?'تعادل!':'فاز '+esc(S.names[w])}</h2><p class="d">${esc(S.names[0])} ${ar(a)}، ${esc(S.names[1])} ${ar(b)}</p><button class="go" id="again">لعبة جديدة</button>`;$('again').onclick=begin;return}
  const turn=S.phase==='play'?S.ctl:-1;
- [0,1].forEach(t=>{$('t'+t).className='team'+(turn===t?' on':'');$('t'+t).innerHTML=`<svg class="${t?'flip':''}" viewBox="0 0 160 200" aria-hidden="true"><use href="#m${t}"/></svg><b>${esc(S.names[t])}</b><div class="d">${S.score[t]?ar(S.score[t]):'صفر'}</div><div class="xs" role="img" aria-label="${ar(S.xs[t])} أخطاء من ٣">${[1,2,3].map(n=>`<i class="${S.xs[t]>=n?'x':''}">✕</i>`).join('')}</div>`});
+ [0,1].forEach(t=>{$('t'+t).className='team'+(turn===t?' on':'');$('t'+t).innerHTML=`<svg class="${t?'flip':''}" viewBox="0 0 160 200" aria-hidden="true"><use href="#m${t}"/></svg><b>${esc(S.names[t])}</b><div class="d">${S.score[t]?ar(S.score[t]):'صفر'}</div><div class="xs" role="img" aria-label="${ar(S.xs[t])} أخطاء من ${ar(MAX)}">${[1,2,3,4,5].map(n=>`<i class="${S.xs[t]>=n?'x':''}">✕</i>`).join('')}</div>`});
  $('rd').textContent=`الجولة ${ar(S.r+1)} من ${ar(S.qs.length)}`;$('mul').textContent=mul()>1?'النقاط مضاعفة':'';$('q').textContent=Q().q;
  $('tiles').innerHTML=Q().a.map((a,i)=>S.open[i]?`<button tabindex="-1" class="open${S.open[i]===2?' late':' by'+S.by[i]}${fresh===i||fresh===99&&S.open[i]===2?' new':''}"><span>${esc(a.t)}</span><em>${ar(a.p)}</em></button>`:`<button data-i="${i}" aria-label="خانة ${ar(i+1)} مخفية"><i>${ar(i+1)}</i></button>`).join('');
  [0,1].forEach(t=>$('k'+t).textContent=S.pts[t]?ar(S.pts[t]):'صفر');$('msg').style.background=turn<0?'#fff':`var(--c${turn})`;$('msg').textContent=S.msg;
