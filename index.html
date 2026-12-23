@@ -26,6 +26,7 @@ input,select,textarea{width:100%}label{display:block;font-weight:700}
 </defs></svg>
 
 <style>
+.top{padding-top:14px;display:flex;justify-content:flex-end}.top button{min-height:44px;font-size:15px}
 .hero{display:grid;grid-template-columns:1fr minmax(0,540px) 1fr;gap:22px;align-items:end;padding-block:34px 56px;text-align:center}
 .hero svg{width:100%;max-width:290px;height:auto;margin:auto}.flip{transform:scaleX(-1)}
 .hero h1{white-space:nowrap;font-size:clamp(36px,6vw,64px);color:var(--lem);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--ink));rotate:-2deg}
@@ -40,7 +41,7 @@ form{text-align:start}
 .low li{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 16px}.low li b{display:block;font-weight:900;font-size:19px}
 .note{font-size:15px;margin-top:18px;max-width:70ch}.low button{margin-top:18px}
 </style>
-<main id="home">
+<main id="home"><div class="w top"><button class="toadm">لوحة الأدمن</button></div>
 <section class="w hero">
 <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#m0"/></svg>
 <div><h1>عشرة على عشرة</h1><p>فريقين، سؤال واحد، وعشر إجابات مخفية</p>
@@ -49,7 +50,7 @@ form{text-align:start}
 <label>الفريق الثاني<input id="n1" maxlength="18" value="فريق الروبوتات"></label>
 <label>عدد الجولات<select id="rounds"><option value="1">جولة وحدة</option><option value="3">٣ جولات</option><option value="5" selected>٥ جولات</option><option value="7">٧ جولات</option><option value="10">١٠ جولات</option></select></label>
 <label>وقت الإجابة<select id="secs"><option value="0">بدون مؤقت</option><option value="15">١٥ ثانية</option><option value="30">٣٠ ثانية</option></select></label>
-<label style="grid-column:1/-1">الأسئلة<select id="src"><option value="all">الكل</option><option value="ready">الجاهزة فقط</option><option value="mine">الأسئلة المضافة فقط</option></select></label>
+<label style="grid-column:1/-1">الأسئلة<select id="src"><option value="all">الكل</option><option value="ready">الجاهزة فقط</option><option value="mine">أسئلة الأدمن فقط</option></select></label>
 <button class="go">ابدأ اللعب</button>
 <p id="serr" role="alert" hidden></p>
 </form></div>
@@ -105,7 +106,7 @@ form{text-align:start}
 #end .c{position:fixed;top:-20px;width:12px;height:18px;animation:fall 3.4s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
 </style>
 <main id="play" hidden><div class="w">
-<div class="bar"><span class="d">عشرة على عشرة</span><button id="undo">تراجع</button><button id="skip">بدّل السؤال</button><button id="snd" aria-pressed="true">الصوت شغال</button><button id="full">ملء الشاشة</button><button id="quit">إنهاء</button></div>
+<div class="bar"><span class="d">عشرة على عشرة</span><button id="undo">تراجع</button><button id="skip">بدّل السؤال</button><button id="snd" aria-pressed="true">الصوت شغال</button><button id="full">ملء الشاشة</button><button class="toadm">لوحة الأدمن</button><button id="quit">إنهاء</button></div>
 <div class="stage" id="stage">
 <div class="team" id="t0" style="--c:var(--c0)"></div>
 <section class="board card"><div class="meta"><span id="rd"></span><span id="mul"></span></div><h2 id="q"></h2><div id="tiles"></div><div class="pot"><span id="k0"></span><small>نقاط الجولة</small><span id="k1"></span></div><div id="boom"></div></section>
@@ -117,6 +118,42 @@ form{text-align:start}
 </div>
 <section id="end" hidden></section>
 </div></main>
+
+<style>
+#adm .g{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;padding-bottom:26px}
+#adm .card{padding:20px}#adm h2{font-size:26px;margin-bottom:14px}#adm form,#adm .f{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:10px;flex-wrap:wrap}
+#rows{display:grid;gap:8px}#rows div{display:grid;border-radius:14px;grid-template-columns:44px 1.1fr 1.3fr 58px 82px;gap:6px;align-items:center;font-weight:900}#rows input{padding:6px 10px;min-height:44px}#rows span{font-size:14px;font-weight:700}#rows button{min-height:44px;padding:0;box-shadow:none;translate:none}#rows .h{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:900;background:var(--lem);align-self:stretch}#rows .ud{display:grid;grid-template-columns:1fr 1fr;gap:4px}#rows .pt{text-align:center;background:var(--lem);border-radius:10px;padding:6px 0}#rows .mv{background:var(--c1);outline:4px solid var(--c1)}#rows.dr .h{cursor:grabbing}
+.st{font-weight:700;min-height:26px}.hint{font-size:14px}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:12px}.qs li{border:3px solid var(--ink);border-radius:18px;padding:12px 14px}.qs h3{font-size:18px;font-weight:700}
+.qs p{font-size:14.5px;margin:6px 0 10px}.qs button{min-height:44px;font-size:14px;padding:4px 14px}
+#drafts li{background:#fffbd0}#drafts:not(:empty){margin-top:14px}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.head h2{margin:0!important}.head input{max-width:320px}
+#saved{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+#adm #login{padding:24px;max-width:440px;margin:30px auto}#hi{font-weight:700}
+.steps{margin:0;padding-inline-start:22px}.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);background:#fff;color:var(--ink);font-weight:700;text-decoration:none}.btn:hover{background:var(--lem)}
+#gate{padding:28px;max-width:620px;margin:30px auto;text-align:center;font-weight:700}
+@media(max-width:860px){#adm .g{grid-template-columns:minmax(0,1fr)}#adm .card{padding:14px}}
+@media(max-width:480px){#rows div{grid-template-columns:44px 1fr 88px}#rows .h{grid-row:1/3}#rows .sy{grid-column:2;grid-row:2}#rows .ud{grid-column:3;grid-row:2}#rows .hd .sy{display:none}}
+</style>
+<main id="adm" hidden><div class="w">
+<div class="bar"><span class="d">لوحة الأدمن</span><span id="hi" hidden>أهلًا aziz</span><button id="out" hidden>خروج</button><button id="back">رجوع للعبة</button></div>
+<form id="login" class="card" autocomplete="off" hidden><h2>دخول الأدمن</h2><label>اسم الأدمن<input id="who" maxlength="30" dir="ltr" autocapitalize="none" spellcheck="false"></label><button class="go">دخول</button><p class="st" id="lmsg" role="alert"></p></form>
+<div id="tools" hidden><div class="g">
+<section class="card"><h2>انشر تعديلاتك</h2><div class="f"><p class="st" id="pub" role="status"></p>
+<p>التعديلات هنا تنحفظ في متصفحك وتقدر تلعب فيها على طول. عشان تظهر لكل اللي عندهم الرابط:</p>
+<ol class="steps"><li>اضغط «انسخ الملف».</li><li>افتح ملف الأسئلة في GitHub، امسح كل اللي فيه والصق.</li><li>اضغط Commit changes، وانتظر كم دقيقة.</li></ol>
+<div class="btns"><button class="go" type="button" id="copy">انسخ الملف</button><a class="btn" href="https://github.com/AbeerTunkar/10_of_10_playgame/edit/main/questions.js" target="_blank" rel="noopener">افتح ملف الأسئلة في GitHub</a><button type="button" id="dl">نزّل الملف</button><button type="button" id="reset">ارجع لنسخة الموقع</button></div>
+<p class="st" id="gst" role="status"></p></div></section>
+<section class="card"><h2 id="ftitle">أضف سؤال يدوي</h2><form id="add" autocomplete="off">
+<label>السؤال<input id="cq" maxlength="120" placeholder="مثال: شي تلقاه في السيارة؟"></label>
+<div id="rows"></div>
+<p class="hint">رتبها من الأشهر للأقل: اسحب الرقم الأصفر أو استخدم الأسهم. نقاط كل مركز ثابتة: الأول ١٠ والعاشر ١٠٠.</p><p class="hint"> المرادفات اختيارية وتفصل بينها فاصلة.</p>
+<div class="btns"><button class="go">احفظ السؤال</button><button type="button" id="clr">تفريغ</button></div>
+<p class="st" id="cmsg" role="status"></p></form></section></div>
+<section class="card" style="margin-bottom:40px"><div class="head"><h2 id="stitle">الأسئلة المحفوظة</h2><input id="find" type="search" aria-label="بحث في الأسئلة" placeholder="ابحث في الأسئلة"></div>
+<p class="st" id="smsg" role="status"></p><ul class="qs" id="saved"></ul></section>
+</div></div></main>
 
 <script src="questions.js"></script>
 <script>{
@@ -158,10 +195,11 @@ const RAW=`
 const mk=(q,a)=>({q,a:a.map((x,i)=>({t:x[0],k:x,p:P(i)}))});
 const READY=RAW.trim().split('\n').map((l,i)=>{const[q,a]=l.split(' = ');return mk(q,a.split(' , ').map(x=>x.trim().split('|')),i)});
 
-// الأسئلة المضافة من questions.js، واللي ناقصة عن ١٠ إجابات تتجاهلها اللعبة
-const ADDED=(window.QUESTIONS||[]).filter(m=>m&&m.q&&Array.isArray(m.a)&&m.a.length===10).map(m=>mk(m.q,m.a.map(x=>[].concat(x))));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ten-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('ten-'+k,JSON.stringify(v))}catch{}};
-let S=null,hist=[],sound=get('sound',true),fresh=-1,left=0,tick,boomT,sure;
+// أسئلة الموقع من questions.js، وتعديلات الأدمن تنحفظ فوقها في هذا المتصفح
+const SITE=(window.QUESTIONS||[]).filter(m=>m&&typeof m.q==='string'&&Array.isArray(m.a)&&m.a.length===10).map((m,n)=>({id:'f'+n,q:m.q,a:m.a.map((x,i)=>({k:[].concat(x).map(String),p:P(i)}))}));
+let bank=get('bank',null)||[...SITE];
+let who=get('who',''),adm=location.hash==='#admin',S=null,hist=[],edit=null,gone,sound=get('sound',true),fresh=-1,left=0,tick,boomT,sure;
 
 /* مطابقة الإجابات */
 const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064Aa-z0-9 ]/gi,' ').toLowerCase().split(/\s+/).filter(Boolean).map(w=>/^ال.{3}/.test(w)?w.slice(2):w);
@@ -185,15 +223,15 @@ const pass=m=>{const o=1-S.ctl,[a,b]=S.pts;if(S.open.every(Boolean)||S.xs.every(
 const show=i=>{const p=Q().a[i].p*mul();S.open[i]=1;(S.by??=[])[i]=S.ctl;fresh=i;S.pts[S.ctl]+=p;S.score[S.ctl]+=p;ding();pass(`صح! +${ar(p)}.`)};
 const strike=()=>{buz();const t=S.ctl,n=++S.xs[t];boom(n);pass(n>2?`${S.names[t]} خلصت أخطاؤه.`:'خطأ!')};
 const boom=n=>{$('boom').innerHTML='<i>✕</i>'.repeat(n);clearTimeout(boomT);boomT=setTimeout(()=>$('boom').innerHTML='',900)};
-const arm=()=>{clearInterval(tick);const on=S&&S.view==='play'&&S.secs&&S.phase==='play';$('clock').hidden=!on;if(!on)return;left=S.secs;const d=()=>$('clock').firstChild.style.width=left/S.secs*100+'%';d();tick=setInterval(()=>{left-=.25;d();if(left<=0)act(strike);else if(left<=5&&left%1===0)beep(660,.08,'square',0,.06)},250)};
-const pool=src=>{const M=[...ADDED],all=src==='mine'?M:src==='ready'?READY:[...READY,...M],seen=get('seen',[]);
+const arm=()=>{clearInterval(tick);const on=!adm&&S&&S.view==='play'&&S.secs&&S.phase==='play';$('clock').hidden=!on;if(!on)return;left=S.secs;const d=()=>$('clock').firstChild.style.width=left/S.secs*100+'%';d();tick=setInterval(()=>{left-=.25;d();if(left<=0)act(strike);else if(left<=5&&left%1===0)beep(660,.08,'square',0,.06)},250)};
+const pool=src=>{const M=bank.map(m=>({q:m.q,a:m.a.map((x,i)=>({t:x.k[0],k:x.k,p:P(i)}))})),all=src==='mine'?M:src==='ready'?READY:[...READY,...M],seen=get('seen',[]);
  const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return[...sh(all.filter(q=>!seen.includes(q.q))),...sh(all.filter(q=>seen.includes(q.q)))]};
 const saw=()=>put('seen',[...get('seen',[]).filter(q=>q!==Q().q),Q().q].slice(-200));
 const begin=()=>{const qs=pool($('src').value).slice(0,+$('rounds').value),e=$('serr');e.hidden=!!qs.length;
- if(!qs.length){e.textContent='ما فيه أسئلة مضافة في ملف questions.js. اختر «الكل» أو «الجاهزة فقط».';return}
+ if(!qs.length){e.textContent='ما فيه أسئلة مضافة للحين. اختر «الكل» أو «الجاهزة فقط».';return}
  S={view:'play',names:[$('n0').value.trim()||'فريق الوحوش',$('n1').value.trim()||'فريق الروبوتات'],score:[0,0],secs:+$('secs').value,src:$('src').value,qs,r:0,ctl:-1};hist=[];round();saw();render();arm();scrollTo(0,0);focus()};
 
-function render(){put('game',S);const v=S?S.view:'home';$('home').hidden=v!=='home';$('play').hidden=v==='home';if(v==='home')return;
+function render(){put('game',S);const v=adm?'adm':S?S.view:'home';$('adm').hidden=v!=='adm';$('home').hidden=v!=='home';$('play').hidden=v==='home'||v==='adm';if(v==='home')return;if(v==='adm'){admin();return}
  $('stage').hidden=v!=='play';$('end').hidden=v!=='end';$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;$('skip').hidden=v!=='play'||S.phase!=='play'||S.open.some(Boolean)||S.xs.some(Boolean);
  $('snd').textContent=sound?'الصوت شغال':'الصوت مقفل';$('snd').setAttribute('aria-pressed',sound);
  if(v==='end'){const[a,b]=S.score,w=a===b?-1:a>b?0:1;$('end').innerHTML=(w<0?'':Array.from({length:36},(_,i)=>`<span class="c" aria-hidden="true" style="left:${i*2.8}%;background:${['#ffe51f','#2be3c6','#ff5c86'][i%3]};animation-delay:-${i*.37%3.4}s"></span>`).join(''))+`<svg viewBox="0 0 160 200" aria-hidden="true"><use href="#m${w<0?0:w}"/></svg><h2>${w<0?'تعادل!':'فاز '+esc(S.names[w])}</h2><p class="d">${esc(S.names[0])} ${ar(a)}، ${esc(S.names[1])} ${ar(b)}</p><button class="go" id="again">لعبة جديدة</button>`;$('again').onclick=begin;return}
@@ -221,6 +259,52 @@ $('setup').onsubmit=e=>{e.preventDefault();begin()};
 const F=['n0','n1','rounds','secs','src'],keep=()=>put('form',Object.fromEntries(F.map(i=>[i,$(i).value])));
 F.forEach(i=>$(i).addEventListener('input',keep));
 
-const f=get('form',{});F.forEach(i=>{if(f[i]!=null)$(i).value=f[i]});S=get('game',null);if(S&&!S.xs)S=null;render();arm();
+/* لوحة الأدمن */
+const N=[...Array(10).keys()],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),same=(a,b)=>norm(a).join(' ')===norm(b).join(' ');
+$('rows').innerHTML='<div class="hd"><span></span><span>الإجابة</span><span class="sy">المرادفات</span><span>النقاط</span></div>'+N.map(i=>`<div data-n="${i}"><button type="button" class="h" aria-label="اسحب لترتيب الإجابة ${ar(i+1)}">${ar(i+1)}</button><input id="r${i}" maxlength="60" aria-label="الإجابة ${ar(i+1)}"><input class="sy" id="s${i}" maxlength="200" aria-label="مرادفات ${ar(i+1)}" placeholder="مرادفات"><b class="pt">${ar(P(i))}</b><span class="ud"><button type="button" data-m="-1" aria-label="ارفع الإجابة ${ar(i+1)}"${i?'':' disabled'}>▲</button><button type="button" data-m="1" aria-label="نزّل الإجابة ${ar(i+1)}"${i<9?'':' disabled'}>▼</button></span></div>`).join('');
+const known=(q,id)=>READY.some(x=>same(x.q,q))||bank.some(x=>x.id!==id&&same(x.q,q));
+const setForm=m=>{$('cq').value=m?.q||'';N.forEach(i=>{const x=m?.a[i];$('r'+i).value=x?.k[0]||'';$('s'+i).value=x?.k.slice(1).join('، ')||''});title();stash()};
+const readForm=()=>({q:$('cq').value.trim(),a:N.map(i=>{return{k:[$('r'+i).value.trim(),...$('s'+i).value.split(/[،,|]/).map(x=>x.trim()).filter(Boolean)],p:P(i)}})});
+const stash=()=>put('edit',{edit,v:readForm()}),title=()=>$('ftitle').textContent=edit?'عدّل السؤال':'أضف سؤال يدوي';
+const card=(m,b)=>`<li><h3>${esc(m.q)}</h3><p>${m.a.map(x=>esc(x.k[0])).join('، ')}</p><div class="btns">${b}</div></li>`;
+const ser=b=>JSON.stringify(b.map(m=>[m.q,m.a.map(x=>x.k)]));
+function admin(){const inn=who==='aziz';$('login').hidden=inn;$('tools').hidden=$('hi').hidden=$('out').hidden=!inn;if(!inn)return;
+ const f=norm($('find').value).join(' '),l=[...bank].reverse().filter(m=>!f||norm([m.q,...m.a.map(x=>x.k[0])].join(' ')).join(' ').includes(f)),dirty=ser(bank)!==ser(SITE);
+ $('pub').textContent=dirty?'عندك تعديلات ما انرفعت للموقع.':'أسئلتك مطابقة للموقع.';$('reset').hidden=!dirty;
+ $('stitle').textContent=`الأسئلة المضافة (${ar(bank.length)})`;$('saved').innerHTML=l.map(m=>card(m,`<button data-ed="${esc(m.id)}">عدّل</button><button data-rm="${esc(m.id)}">احذف</button>`)).join('')||`<li>${bank.length?'ما فيه سؤال يطابق البحث.':'ما فيه أسئلة مضافة للحين.'}</li>`}
+// إذا صارت النسخة المحلية مثل الموقع ما نحتاج نحفظها
+const persist=()=>{try{ser(bank)===ser(SITE)?localStorage.removeItem('ten-bank'):localStorage.setItem('ten-bank',JSON.stringify(bank));return true}catch{return false}finally{admin()}};
+const toFile=()=>`// الأسئلة المضافة للعبة. كل سؤال له ١٠ إجابات بالضبط بالترتيب: الأولى ١٠ نقاط والعاشرة ١٠٠.\n// كل سطر إجابة: ["الإجابة اللي تظهر", "مرادف", "مرادف"]\nwindow.QUESTIONS = [\n${bank.map(m=>`  { q: ${JSON.stringify(m.q)}, a: [\n${m.a.map(x=>'    ['+x.k.map(k=>JSON.stringify(k)).join(', ')+']').join(',\n')}\n  ] }`).join(',\n')}\n];\n`;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(toFile());$('gst').textContent='انتسخ الملف. افتح ملف الأسئلة في GitHub والصقه هناك.'}catch{$('gst').textContent='المتصفح منع النسخ. استخدم «نزّل الملف».'}};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toFile()],{type:'text/javascript'}));a.download='questions.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('gst').textContent='نزل ملف questions.js. ارفعه في المستودع مكان القديم.'};
+let sureR;$('reset').onclick=()=>{const b=$('reset');if(!sureR){b.textContent='متأكد؟ بتنمسح تعديلاتك';sureR=setTimeout(()=>{sureR=0;b.textContent='ارجع لنسخة الموقع'},3000);return}clearTimeout(sureR);sureR=0;b.textContent='ارجع لنسخة الموقع';bank=[...SITE];edit=null;setForm();persist();$('gst').textContent='رجعت لأسئلة الموقع.'};
+$('add').addEventListener('input',stash);
+// ترتيب الإجابات: تتحرك الإجابة ومرادفاتها، والنقاط ثابتة مع المركز
+const rowEl=i=>$('rows').querySelector(`[data-n="${i}"]`),mark=i=>{$('rows').querySelectorAll('.mv').forEach(x=>x.classList.remove('mv'));if(i>=0)rowEl(i).classList.add('mv')};
+const move=(a,b)=>{if(b<0||b>9||a===b)return a;const v=N.map(i=>[$('r'+i).value,$('s'+i).value]);v.splice(b,0,v.splice(a,1)[0]);v.forEach((x,i)=>{$('r'+i).value=x[0];$('s'+i).value=x[1]});stash();return b};
+let drag=-1,markT;const flash=i=>{mark(i);clearTimeout(markT);markT=setTimeout(()=>mark(-1),700)};
+$('rows').addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h||e.button)return;clearTimeout(markT);drag=+h.parentNode.dataset.n;h.setPointerCapture(e.pointerId);mark(drag);$('rows').classList.add('dr')});
+$('rows').addEventListener('pointermove',e=>{if(drag<0)return;const y=e.clientY;let t=N.findIndex(i=>y<rowEl(i).getBoundingClientRect().bottom+4);if(t<0)t=9;if(t!==drag){drag=move(drag,t);mark(drag)}if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14)});
+const drop=()=>{if(drag<0)return;drag=-1;mark(-1);$('rows').classList.remove('dr')};for(const x of['pointerup','pointercancel','lostpointercapture'])$('rows').addEventListener(x,drop);
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const a=+b.closest('[data-n]').dataset.n,t=move(a,a+ +b.dataset.m);flash(t);const n=rowEl(t).querySelector(`[data-m="${b.dataset.m}"]`);(n.disabled?rowEl(t).querySelector('.h'):n).focus({preventScroll:true})});
+$('rows').addEventListener('keydown',e=>{const h=e.target.closest('.h'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!h||!d)return;e.preventDefault();const a=+h.parentNode.dataset.n,t=move(a,a+d);flash(t);rowEl(t).querySelector('.h').focus()});
+$('clr').onclick=()=>{edit=null;setForm();$('cmsg').textContent=''};
+$('add').onsubmit=async e=>{e.preventDefault();const v=readForm(),m=$('cmsg'),miss=v.a.filter(x=>!x.k[0]).length;
+ if(!v.q){m.textContent='اكتب السؤال أول.';return}if(miss){m.textContent=`باقي ${ar(miss)} من الإجابات العشر.`;return}
+ const d=v.a.find((x,i)=>v.a.some((y,j)=>j<i&&same(x.k[0],y.k[0])));if(d){m.textContent=`«${d.k[0]}» مكررة. غيّرها.`;return}
+ const id=edit?.saved?edit.id:undefined;if(known(v.q,id)){m.textContent='هذا السؤال موجود من قبل.';return}
+ const m2={id:id||uid(),q:v.q,a:v.a},n=bank.findIndex(x=>x.id===id);bank=n<0?[...bank,m2]:bank.map((x,i)=>i===n?m2:x);if(!persist()){m.textContent='ما انحفظ في المتصفح. انسخ الملف قبل ما تقفل الصفحة.';return}edit=null;setForm();m.textContent='انحفظ السؤال ودخل اللعبة في هذا المتصفح.'};
+const open=(m,saved)=>{edit={id:m.id,saved};setForm(m);$('cmsg').textContent='';$('ftitle').scrollIntoView({block:'center'});$('cq').focus({preventScroll:true})};
+$('saved').onclick=e=>{const{ed,rm}=e.target.dataset,n=bank.findIndex(x=>x.id===(ed||rm)),m=bank[n];if(!m)return;if(ed)return open(m,true);
+ bank=bank.filter(x=>x!==m);if(edit?.id===m.id){edit=null;setForm()}persist();const p=$('smsg');p.textContent='انحذف السؤال. ';const b=document.createElement('button');b.type='button';b.textContent='رجّعه';b.onclick=()=>{bank=[...bank.slice(0,n),m,...bank.slice(n)];persist();p.textContent='رجع السؤال.'};p.append(b)};
+$('find').oninput=admin;
+// الاسم للتنظيم فقط. الحماية الفعلية: ما أحد يغير أسئلة الموقع إلا اللي له صلاحية على مستودع GitHub
+$('login').onsubmit=e=>{e.preventDefault();const v=$('who').value.trim().toLowerCase();if(v!=='aziz'){$('lmsg').textContent='هذا الاسم مو أدمن.';return}who=v;put('who',v);$('who').value=$('lmsg').textContent='';admin()};
+$('out').onclick=()=>{who='';put('who','');admin()};
+const go=v=>{if(adm===v)return;adm=v;render();arm();scrollTo(0,0)};
+document.querySelectorAll('.toadm').forEach(b=>b.onclick=()=>{go(true);location.hash='admin'});$('back').onclick=()=>{go(false);location.hash=''};
+addEventListener('hashchange',()=>go(location.hash==='#admin'));
+const f=get('form',{});F.forEach(i=>{if(f[i]!=null)$(i).value=f[i]});const w=get('edit',null);if(w){edit=w.edit;try{setForm(w.v)}catch{}}
+S=get('game',null);if(S&&!S.xs)S=null;if(ser(bank)===ser(SITE)){bank=[...SITE];try{localStorage.removeItem('ten-bank')}catch{}}render();arm();
 }</script>
 </body></html>
