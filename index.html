@@ -95,12 +95,12 @@ form{text-align:start}
 #tiles .by0 em{background:var(--c0)}#tiles .by1 em{background:var(--c1)}
 #boom{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;gap:12px;align-items:center;justify-content:center;pointer-events:none}
 #boom i{width:104px;height:104px;font-size:74px;line-height:94px;background:var(--c0);border:6px solid var(--ink);color:#fff;border-radius:24px;box-shadow:0 8px 0 var(--ink);rotate:-6deg;animation:pop .25s ease-out}@keyframes pop{from{transform:scale(2.2)}}
-/* الخانة العاشرة: تعتيم وتوتر قبل الكشف، ثم فليرات */
+/* توتر قبل كل إجابة: تعتيم بدون تحديد أي خانة، ثم فليرات لو صح */
 .tense::after{content:'';position:fixed;inset:0;background:#0b0c2ed9;z-index:5;animation:dim .4s}@keyframes dim{from{opacity:0}}
 .tense #play{pointer-events:none}.tense #msg{position:relative;z-index:6}
-.tense #tiles button:nth-child(10){position:relative;z-index:6;background:var(--lem);box-shadow:0 0 0 5px #fff,0 0 44px 10px var(--lem);animation:shake 2s linear}
+.tense #msg{background:#fff!important;animation:shake 2s linear}
 @keyframes shake{0%,100%{transform:none}10%,30%{transform:translate(-2px) rotate(-.4deg)}20%,40%{transform:translate(2px) rotate(.4deg)}50%,66%,82%{transform:translate(-5px,1px) rotate(-1.2deg) scale(1.03)}58%,74%,90%{transform:translate(5px,-1px) rotate(1.2deg) scale(1.06)}}
-#tiles .new:nth-child(10){position:relative;z-index:2;animation:big .7s cubic-bezier(.3,1.6,.5,1)}@keyframes big{from{transform:scale(1.5)}}
+#tiles .new:not(.late),#tiles .new:nth-child(10){position:relative;z-index:2;animation:big .7s cubic-bezier(.3,1.6,.5,1)}@keyframes big{from{transform:scale(1.5)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 #ctl{grid-column:1/-1;max-width:760px;width:100%;margin:6px auto 0;text-align:center}
 #msg{font-size:20px;font-weight:900;color:var(--ink);border:var(--o);border-radius:16px;padding:6px 14px;margin-bottom:12px}
@@ -120,7 +120,7 @@ form{text-align:start}
 <section class="board card"><div class="meta"><span id="rd"></span></div><h2 id="q"></h2><div id="tiles"></div><div class="pot"><span id="k0"></span><small>نقاط الجولة</small><span id="k1"></span></div><div id="boom"></div></section>
 <div class="team" id="t1" style="--c:var(--c1)"></div>
 <div id="ctl"><p id="msg" role="status"></p>
-<form id="ans" autocomplete="off"><input id="g" aria-label="الإجابة" placeholder="اكتب الإجابة هنا"><button class="go">جاوب</button><button type="button" id="miss">خطأ ✕</button></form>
+<form id="ans" autocomplete="off"><input id="g" maxlength="60" aria-label="الإجابة" placeholder="اكتب الإجابة هنا"><button class="go">جاوب</button><button type="button" id="miss">خطأ ✕</button></form>
 <div id="clock"><div></div></div>
 <div id="done"><button id="all">اكشف الباقي</button><button class="go" id="next"></button></div></div>
 </div>
@@ -241,27 +241,29 @@ const find=(g,A)=>{const w=norm(g),s=w.join(' ');if(!s)return -1;const K=A.map(a
 let ac;const beep=(f,d,t='sine',at=0,v=.18)=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}};
 const ding=()=>{beep(880,.5);beep(1320,.6,'sine',.1)},buz=()=>{beep(130,.6,'sawtooth');beep(98,.6,'square')},win=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.4,'triangle',i*.13));
 
-/* توتر الخانة العاشرة وفليراتها */
+/* التوتر قبل الكشف والفليرات بعده */
 let hold=0,fxRun=0;const WAIT=2000;
 const roll=()=>{for(let t=0,g=.17;t<1.85;t+=g,g=Math.max(.05,g*.93))beep(92,.09,'triangle',t,.1+t*.07)};
-const flares=()=>{win();beep(1568,.9,'sine',.5,.1);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+// العاشرة فليراتها أطول وأقوى من الباقي
+const flares=n=>{const full=n===9,end=full?2.2:1.1;win();if(full)beep(1568,.9,'sine',.5,.1);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=$('fx'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,id=++fxRun,rnd=(a,b)=>a+Math.random()*(b-a);
  c.width=W*d;c.height=H*d;x.scale(d,d);c.hidden=false;
  const glow=['#ff4a3d','#ffb02e','#ffe51f',getComputedStyle(document.documentElement).getPropertyValue('--c1').trim()].map(k=>{const s=document.createElement('canvas');s.width=s.height=64;const q=s.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.22,k);g.addColorStop(1,k+'00');q.fillStyle=g;q.fillRect(0,0,64,64);return s});
- const b=$('tiles').children[9].getBoundingClientRect(),P=[],add=(px,py,a,v,r,l,k)=>P.push({x:px,y:py,u:Math.cos(a)*v,v:Math.sin(a)*v,r,l,m:l,k});
+ const b=$('tiles').children[n].getBoundingClientRect(),P=[],add=(px,py,a,v,r,l,k)=>P.push({x:px,y:py,u:Math.cos(a)*v,v:Math.sin(a)*v,r,l,m:l,k});
  const burst=(px,py,n,v)=>{for(let i=0;i<n;i++)add(px,py,rnd(0,6.283),rnd(.25,1)*v,rnd(5,13),rnd(.7,1.5),i%4)};
  const base=[.05,.24,.76,.95].map(f=>f*W),pw=Math.min(1.25,Math.max(.75,H/800));
- burst(b.left+b.width/2,b.top+b.height/2,90,520);const late=[[.55,.2,.24],[.95,.8,.2],[1.35,.5,.14]];
+ burst(b.left+b.width/2,b.top+b.height/2,full?90:55,full?520:420);const late=full?[[.55,.2,.24],[.95,.8,.2],[1.35,.5,.14]]:[];
  let t=0,last=performance.now(),em=0;const step=now=>{if(id!==fxRun)return;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
   if(t<.3){x.globalAlpha=.45*(1-t/.3);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
   while(late.length&&t>late[0][0]){const l=late.shift();burst(l[1]*W,l[2]*H,55,380);beep(110,.35,'triangle',0,.16)}
-  if(t<2.2){em+=dt*150;for(;em>=1;em--){const i=Math.random()*4|0;add(base[i],H,-1.571+(i<2?.16:-.16)+rnd(-.2,.2),rnd(520,980)*pw,rnd(5,12),rnd(.7,1.3),i%2?1:0)}
+  if(t<end){em+=dt*150;for(;em>=1;em--){const i=Math.random()*4|0;add(base[i],H,-1.571+(i<2?.16:-.16)+rnd(-.2,.2),rnd(520,980)*pw,rnd(5,12),rnd(.7,1.3),i%2?1:0)}
    x.globalAlpha=.9;base.forEach((p,i)=>{const r=rnd(70,105);x.drawImage(glow[i%2],p-r,H-r,r*2,r*2)})}
   for(let i=P.length;i--;){const p=P[i];p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.v+=620*dt;p.u*=1-.9*dt;p.x+=p.u*dt;p.y+=p.v*dt;x.globalAlpha=Math.min(1,p.l/p.m*1.6);const r=p.r*(.5+p.l/p.m);x.drawImage(glow[p.k],p.x-r*1.6,p.y-r*1.6,r*3.2,r*3.2)}
-  if(t<4&&(t<2.2||P.length))requestAnimationFrame(step);else c.hidden=true};requestAnimationFrame(step)};
-const big=(i,f)=>{if(hold)return;if(i!==9||S.open[9]){f();return}
- hold=1;fxRun++;$('fx').hidden=true;clearInterval(tick);document.body.classList.add('tense');$('msg').textContent='لحظة… لحظة…';$('tiles').children[9].scrollIntoView({block:'nearest'});roll();
- setTimeout(()=>{hold=0;document.body.classList.remove('tense');if(S?.view!=='play')return;f();if(!adm)flares()},WAIT)};
+  if(t<4&&(t<end||P.length))requestAnimationFrame(step);else c.hidden=true};requestAnimationFrame(step)};
+// i=-1 يعني الإجابة غلط: نفس التوتر بالضبط بس بدون فليرات
+const big=(i,f,say='لحظة… لحظة…')=>{if(hold)return;
+ hold=1;fxRun++;$('fx').hidden=true;clearInterval(tick);document.body.classList.add('tense');$('msg').textContent=say;$('msg').scrollIntoView({block:'nearest'});roll();
+ setTimeout(()=>{hold=0;document.body.classList.remove('tense');if(S?.view!=='play')return;f();if(!adm&&i>=0)flares(i)},WAIT)};
 addEventListener('keydown',e=>{if(hold)e.preventDefault()},true);
 
 /* منطق اللعب */
@@ -297,10 +299,10 @@ function render(){put('game',S);const v=adm?'adm':S?S.view:'home';$('adm').hidde
 /* الأحداث */
 const focus=()=>{if(matchMedia('(pointer:fine)').matches)$('g').focus()};
 $('ans').onsubmit=e=>{e.preventDefault();if(hold)return;const g=$('g').value.trim();if(!g)return;$('g').value='';const i=find(g,Q().a);
- if(i>=0&&S.open[i]){S.msg=`«${Q().a[i].t}» انكشفت من قبل. ${S.names[S.ctl]} يجاوب غيرها`;render()}else if(i>=0)big(i,()=>{act(()=>show(i));focus()});else act(strike);focus()};
+ if(i>=0&&S.open[i]){S.msg=`«${Q().a[i].t}» انكشفت من قبل. ${S.names[S.ctl]} يجاوب غيرها`;render()}else big(i,()=>{act(i>=0?()=>show(i):strike);focus()},`«${g}»… صح ولا غلط؟`);focus()};
 $('miss').onclick=()=>{$('g').value='';act(strike)};
-$('tiles').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;big(i,()=>act(S.phase==='done'?()=>{S.open[i]=2;fresh=i}:()=>show(i)))};
-$('all').onclick=()=>{if(S.open.some((o,i)=>!o&&i<9))act(()=>{S.open=S.open.map((o,i)=>o||(i<9?2:0));fresh=99});big(9,()=>act(()=>{S.open[9]=2;fresh=9}))};
+$('tiles').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(S.phase!=='done')big(i,()=>act(()=>show(i)));else if(i<9)act(()=>{S.open[i]=2;fresh=i});else if(!S.open[9])big(9,()=>act(()=>{S.open[9]=2;fresh=9}))};
+$('all').onclick=()=>{if(S.open.some((o,i)=>!o&&i<9))act(()=>{S.open=S.open.map((o,i)=>o||(i<9?2:0));fresh=99});if(!S.open[9])big(9,()=>act(()=>{S.open[9]=2;fresh=9}))};
 $('next').onclick=()=>{act(()=>{if(S.r<S.qs.length-1){S.r++;round();saw()}else{S.view='end';win()}});scrollTo(0,0);if(S.view==='play')focus()};
 $('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());fresh=-1;render();arm()};
 $('skip').onclick=()=>{const n=pool(S.src).find(q=>!S.qs.some(x=>x.q===q.q));if(!n){S.msg='ما بقى أسئلة ثانية للتبديل';render();return}act(()=>{S.qs[S.r]=n;saw()});focus()};
