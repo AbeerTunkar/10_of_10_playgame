@@ -61,7 +61,7 @@ form{text-align:start}
 <li><b>إجابة وإجابة</b>كل فريق يجاوب مرة، ثم ينتقل الدور للفريق الثاني.</li>
 <li><b>نقاطك لك</b>الإجابة الصحيحة تنكشف، ونقاطها تروح للفريق اللي قالها.</li>
 <li><b>خمسة أخطاء</b>الفريق اللي يغلط خمس مرات يوقف، والثاني يكمل لحاله لين تخلص أخطاؤه.</li>
-<li><b>البداية بالدور</b>كل جولة يبدأها فريق، وآخر جولة نقاطها مضاعفة.</li></ol>
+<li><b>البداية بالدور</b>كل جولة يبدأها فريق، والأعلى مجموع في النهاية يفوز.</li></ol>
 <p class="note">لو كانت الإجابة قريبة وما انقبلت، اضغطوا «تراجع» ثم اضغطوا على خانتها في اللوحة. النقاط بالتسلسل: الخانة الأولى ١٠ والعاشرة ١٠٠. وترتيب الإجابات تقديري، مو من استطلاع حقيقي.</p>
 </div></section>
 </main>
@@ -77,7 +77,7 @@ form{text-align:start}
 @keyframes hop{to{translate:0 -7px}}
 .board{position:relative;padding:18px}
 .board h2{font-size:clamp(22px,3vw,36px);text-align:center;padding:4px 6px 16px;text-wrap:balance}
-.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}#mul:not(:empty){background:var(--c0);border-radius:8px;padding:0 10px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
 #tiles{display:grid;grid-template:repeat(5,minmax(56px,auto))/1fr 1fr;grid-auto-flow:column;gap:9px}
 #tiles button{display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;background:var(--blue);box-shadow:inset 0 -6px 0 var(--dot);font-size:17px}
 #tiles button:not(.open):hover{background:var(--blue);filter:brightness(1.2)}
@@ -110,7 +110,7 @@ form{text-align:start}
 <div class="bar"><span class="d">عشرة على عشرة</span><button id="undo">تراجع</button><button id="skip">بدّل السؤال</button><button id="snd" aria-pressed="true">الصوت شغال</button><button id="full">ملء الشاشة</button><button class="toadm">لوحة الأدمن</button><button id="quit">إنهاء</button></div>
 <div class="stage" id="stage">
 <div class="team" id="t0" style="--c:var(--c0)"></div>
-<section class="board card"><div class="meta"><span id="rd"></span><span id="mul"></span></div><h2 id="q"></h2><div id="tiles"></div><div class="pot"><span id="k0"></span><small>نقاط الجولة</small><span id="k1"></span></div><div id="boom"></div></section>
+<section class="board card"><div class="meta"><span id="rd"></span></div><h2 id="q"></h2><div id="tiles"></div><div class="pot"><span id="k0"></span><small>نقاط الجولة</small><span id="k1"></span></div><div id="boom"></div></section>
 <div class="team" id="t1" style="--c:var(--c1)"></div>
 <div id="ctl"><p id="msg" role="status"></p>
 <form id="ans" autocomplete="off"><input id="g" aria-label="الإجابة" placeholder="اكتب الإجابة هنا"><button class="go">جاوب</button><button type="button" id="miss">خطأ ✕</button></form>
@@ -238,11 +238,11 @@ const ding=()=>{beep(880,.5);beep(1320,.6,'sine',.1)},buz=()=>{beep(130,.6,'sawt
 const act=f=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fresh=-1;f();render();arm()};
 const MAX=5; // عدد الأخطاء المسموحة لكل فريق في الجولة
 const round=()=>{const t=S.r%2;Object.assign(S,{phase:'play',ctl:t,open:Array(10).fill(0),by:[],xs:[0,0],pts:[0,0],msg:`${S.names[t]} يبدأ`})};
-const mul=()=>S.r===S.qs.length-1?2:1,Q=()=>S.qs[S.r];
+const Q=()=>S.qs[S.r];
 // بعد كل محاولة ينتقل الدور، إلا إذا الفريق الثاني خلصت أخطاؤه
 const pass=m=>{const o=1-S.ctl,[a,b]=S.pts;if(S.open.every(Boolean)||S.xs.every(x=>x>=MAX)){S.phase='done';S.msg=a===b?`تعادل في هذي الجولة: ${ar(a)} لكل فريق`:`الجولة لـ${S.names[a>b?0:1]}: ${ar(Math.max(a,b))} مقابل ${Math.min(a,b)?ar(Math.min(a,b)):'صفر'}`;win();return}
  if(S.xs[o]<MAX)S.ctl=o;S.msg=`${m} الدور على ${S.names[S.ctl]}`};
-const show=i=>{const p=Q().a[i].p*mul();S.open[i]=1;(S.by??=[])[i]=S.ctl;fresh=i;S.pts[S.ctl]+=p;S.score[S.ctl]+=p;ding();pass(`صح! +${ar(p)}.`)};
+const show=i=>{const p=Q().a[i].p;S.open[i]=1;(S.by??=[])[i]=S.ctl;fresh=i;S.pts[S.ctl]+=p;S.score[S.ctl]+=p;ding();pass(`صح! +${ar(p)}.`)};
 const strike=()=>{buz();const t=S.ctl,n=++S.xs[t];boom(n);pass(n>=MAX?`${S.names[t]} خلصت أخطاؤه.`:'خطأ!')};
 const boom=n=>{$('boom').innerHTML='<i>✕</i>'.repeat(n);clearTimeout(boomT);boomT=setTimeout(()=>$('boom').innerHTML='',900)};
 const arm=()=>{clearInterval(tick);const on=!adm&&S&&S.view==='play'&&S.secs&&S.phase==='play';$('clock').hidden=!on;if(!on)return;left=S.secs;const d=()=>$('clock').firstChild.style.width=left/S.secs*100+'%';d();tick=setInterval(()=>{left-=.25;d();if(left<=0)act(strike);else if(left<=5&&left%1===0)beep(660,.08,'square',0,.06)},250)};
@@ -259,7 +259,7 @@ function render(){put('game',S);const v=adm?'adm':S?S.view:'home';$('adm').hidde
  if(v==='end'){const[a,b]=S.score,w=a===b?-1:a>b?0:1;$('end').innerHTML=(w<0?'':Array.from({length:36},(_,i)=>`<span class="c" aria-hidden="true" style="left:${i*2.8}%;background:${['#ffe51f','#a9cdf2','#f5ae45'][i%3]};animation-delay:-${i*.37%3.4}s"></span>`).join(''))+`<svg viewBox="0 0 160 200" aria-hidden="true"><use href="#m${w<0?0:w}"/></svg><h2>${w<0?'تعادل!':'فاز '+esc(S.names[w])}</h2><p class="d">${esc(S.names[0])} ${ar(a)}، ${esc(S.names[1])} ${ar(b)}</p><button class="go" id="again">لعبة جديدة</button>`;$('again').onclick=begin;return}
  const turn=S.phase==='play'?S.ctl:-1;
  [0,1].forEach(t=>{$('t'+t).className='team'+(turn===t?' on':'');$('t'+t).innerHTML=`<svg class="${t?'flip':''}" viewBox="0 0 160 200" aria-hidden="true"><use href="#m${t}"/></svg><b>${esc(S.names[t])}</b><div class="d">${S.score[t]?ar(S.score[t]):'صفر'}</div><div class="xs" role="img" aria-label="${ar(S.xs[t])} أخطاء من ${ar(MAX)}">${[1,2,3,4,5].map(n=>`<i class="${S.xs[t]>=n?'x':''}">✕</i>`).join('')}</div>`});
- $('rd').textContent=`الجولة ${ar(S.r+1)} من ${ar(S.qs.length)}`;$('mul').textContent=mul()>1?'النقاط مضاعفة':'';$('q').textContent=Q().q;
+ $('rd').textContent=`الجولة ${ar(S.r+1)} من ${ar(S.qs.length)}`;$('q').textContent=Q().q;
  $('tiles').innerHTML=Q().a.map((a,i)=>S.open[i]?`<button tabindex="-1" class="open${S.open[i]===2?' late':' by'+S.by[i]}${fresh===i||fresh===99&&S.open[i]===2?' new':''}"><span>${esc(a.t)}</span><em>${ar(a.p)}</em></button>`:`<button data-i="${i}" aria-label="خانة ${ar(i+1)} مخفية"><i>${ar(i+1)}</i></button>`).join('');
  [0,1].forEach(t=>$('k'+t).textContent=S.pts[t]?ar(S.pts[t]):'صفر');$('msg').style.background=turn<0?'#fff':`var(--c${turn})`;$('msg').textContent=S.msg;
  $('ans').hidden=S.phase!=='play';$('done').hidden=S.phase!=='done';$('all').hidden=S.open.every(Boolean);$('next').textContent=S.r<S.qs.length-1?'السؤال التالي':'النتيجة النهائية'}
