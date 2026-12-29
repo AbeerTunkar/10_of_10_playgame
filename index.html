@@ -48,7 +48,7 @@ form{text-align:start}
 <form id="setup" class="card" autocomplete="off">
 <label>الفريق الأول<input id="n0" maxlength="18" value="فريق الوحوش"></label>
 <label>الفريق الثاني<input id="n1" maxlength="18" value="فريق الروبوتات"></label>
-<label>عدد الجولات<select id="rounds"><option value="1">جولة وحدة</option><option value="3">٣ جولات</option><option value="5" selected>٥ جولات</option><option value="7">٧ جولات</option><option value="10">١٠ جولات</option></select></label>
+<label>عدد الجولات<select id="rounds"><option value="1">جولة وحدة</option><option value="3">٣ جولات</option><option value="5">٥ جولات</option><option value="7">٧ جولات</option><option value="10">١٠ جولات</option><option value="12" selected>١٢ جولة</option></select></label>
 <label>وقت الإجابة<select id="secs"><option value="0">بدون مؤقت</option><option value="15">١٥ ثانية</option><option value="30">٣٠ ثانية</option></select></label>
 <label style="grid-column:1/-1">الأسئلة<select id="src"><option value="all">الكل</option><option value="ready">الجاهزة فقط</option><option value="mine">أسئلة الأدمن فقط</option></select></label>
 <button class="go">ابدأ اللعب</button>
@@ -325,7 +325,7 @@ $('out').onclick=()=>{who='';put('who','');admin()};
 const go=v=>{if(adm===v)return;adm=v;render();arm();scrollTo(0,0)};
 document.querySelectorAll('.toadm').forEach(b=>b.onclick=()=>{go(true);location.hash='admin'});$('back').onclick=()=>{go(false);location.hash=''};
 addEventListener('hashchange',()=>go(location.hash==='#admin'));
-const f=get('form',{});F.forEach(i=>{if(f[i]!=null)$(i).value=f[i]});const w=get('edit',null);if(w){edit=w.edit;try{setForm(w.v)}catch{}}
+const f=get('form',{});F.forEach(i=>{if(f[i]!=null)$(i).value=f[i]});if(!get('r12',0)){$('rounds').value='12';put('r12',1);keep()}const w=get('edit',null);if(w){edit=w.edit;try{setForm(w.v)}catch{}}
 S=get('game',null);if(S&&!S.xs)S=null;if(ser(bank)===ser(SITE)){bank=[...SITE];try{localStorage.removeItem('ten-bank')}catch{}}render();arm();
 }</script>
 </body></html>
